@@ -1,0 +1,31 @@
+order_id,order_date,customer_id,status,category,product_id,product_name,quantity,unit_price,unit_cost,revenue,profit
+1,2026-08-03 10:15:00,1,Delivered,Electronics,1,Wireless Earbuds,1,49.99,25.0,49.99,24.990000000000002
+1,2026-08-03 10:15:00,1,Delivered,Electronics,2,Phone Charger,2,19.99,6.0,39.98,27.979999999999997
+2,2026-08-10 14:30:00,2,Delivered,Electronics,1,Wireless Earbuds,1,49.99,25.0,49.99,24.990000000000002
+2,2026-08-10 14:30:00,2,Delivered,Books,5,Intro to SQL,1,39.99,15.0,39.99,24.990000000000002
+3,2026-08-22 09:05:00,3,Delivered,Clothing,8,Husky Hoodie,2,54.99,20.0,109.98,69.98
+3,2026-08-22 09:05:00,3,Delivered,Clothing,10,Running Socks,3,12.99,3.0,38.97,29.97
+4,2026-09-02 18:45:00,4,Delivered,Home & Kitchen,11,Coffee Maker,1,89.99,40.0,89.99,49.989999999999995
+4,2026-09-02 18:45:00,4,Delivered,Home & Kitchen,12,Water Bottle,2,24.99,7.0,49.98,35.98
+5,2026-09-15 12:00:00,1,Delivered,Books,5,Intro to SQL,1,39.99,15.0,39.99,24.990000000000002
+5,2026-09-15 12:00:00,1,Delivered,Books,6,Mystery Novel,2,14.99,5.0,29.98,19.98
+6,2026-09-20 16:20:00,5,Delivered,Clothing,10,Running Socks,2,12.99,3.0,25.98,19.98
+6,2026-09-20 16:20:00,5,Delivered,Home & Kitchen,12,Water Bottle,1,24.99,7.0,24.99,17.99
+6,2026-09-20 16:20:00,5,Delivered,Sports,14,Yoga Mat,1,29.99,10.0,29.99,19.99
+7,2026-09-28 11:10:00,6,Cancelled,Clothing,9,Rain Jacket,1,79.99,35.0,79.99,44.989999999999995
+8,2026-10-01 08:30:00,7,Delivered,Electronics,1,Wireless Earbuds,1,59.99,25.0,59.99,34.99
+8,2026-10-01 08:30:00,7,Delivered,Electronics,3,Bluetooth Speaker,1,49.99,22.0,49.99,27.990000000000002
+9,2026-10-05 19:00:00,2,Delivered,Clothing,8,Husky Hoodie,1,54.99,20.0,54.99,34.99
+9,2026-10-05 19:00:00,2,Delivered,Home & Kitchen,13,Desk Lamp,1,29.99,11.0,29.99,18.99
+10,2026-10-12 13:25:00,8,Delivered,Electronics,1,Wireless Earbuds,2,59.99,25.0,119.98,69.98
+10,2026-10-12 13:25:00,8,Delivered,Electronics,2,Phone Charger,1,19.99,6.0,19.99,13.989999999999998
+11,2026-10-25 15:40:00,9,Shipped,Books,7,Easy Cookbook,1,24.99,9.0,24.99,15.989999999999998
+11,2026-10-25 15:40:00,9,Shipped,Home & Kitchen,11,Coffee Maker,1,89.99,40.0,89.99,49.989999999999995
+12,2026-10-30 10:00:00,3,Shipped,Electronics,1,Wireless Earbuds,1,59.99,25.0,59.99,34.99
+12,2026-10-30 10:00:00,3,Shipped,Electronics,4,Laptop Stand,1,34.99,12.0,34.99,22.990000000000002
+13,2026-11-02 09:45:00,1,Processing,Clothing,9,Rain Jacket,1,79.99,35.0,79.99,44.989999999999995
+13,2026-11-02 09:45:00,1,Processing,Clothing,10,Running Socks,2,12.99,3.0,25.98,19.98
+14,2026-11-03 17:30:00,7,Processing,Home & Kitchen,12,Water Bottle,3,24.99,7.0,74.97,53.97
+15,2026-11-04 20:15:00,5,Order Received,Electronics,3,Bluetooth Speaker,1,49.99,22.0,49.99,27.990000000000002
+16,2026-11-05 07:50:00,4,Order Received,Books,5,Intro to SQL,1,39.99,15.0,39.99,24.990000000000002
+16,2026-11-05 07:50:00,4,Order Received,Books,6,Mystery Novel,1,14.99,5.0,14.99,9.99
