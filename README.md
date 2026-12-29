@@ -34,6 +34,27 @@ Online stores generate two kinds of data that usually live in separate systems: 
 
 ![ER diagram](docs/er-diagram.png)
 
+## Medallion Architecture (Bronze / Silver / Gold)
+
+The project's layers follow the medallion pattern. The `bronze/`, `silver/` and `gold/` folders are maps: each has a README, and the files themselves stay in place so that existing paths keep working.
+
+| Layer | What lives there |
+|---|---|
+| [Bronze](bronze/README.md) (raw) | Sample rows in the `INSERT` statements of `schema_and_data.sql`, plus a Python copy in `export_or_generate_csvs.py` |
+| [Silver](silver/README.md) (cleaned, 3NF) | The 11 constrained SQL Server tables |
+| [Gold](gold/README.md) (business-ready) | Analytics views, the four CSV exports, the Excel workbook and the Power BI dashboard |
+
+The data flows along two parallel paths:
+
+```
+SQL:     INSERT statements  ->  3NF tables + constraints  ->  analytics views
+Python:  copied source data ->  pandas joins and metrics  ->  CSV exports  ->  QA checks, Excel, Power BI
+```
+
+The 33 Python QA checks run on the Gold CSVs, not on the Silver tables, which rely on database constraints.
+
+In enterprise analytics engineering, Bronze is the landing zone for source data, Silver is the conformed model (often a `staging` layer in dbt) and Gold is the set of data marts that BI tools read. Here the layers are a documentation convention: there is no ingestion job or orchestration, and the Python path does not pass through the database.
+
 ## Repository Layout
 
 | Path | What it is |
