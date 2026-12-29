@@ -1,18 +1,16 @@
 # Excel Workbook
 
-Save your `.xlsx` workbook in this folder (e.g. `Online_Store_Dashboard.xlsx`).
+[`OnlineStore_CRM_Analytics.xlsx`](OnlineStore_CRM_Analytics.xlsx) is the CRM and analytics workbook, built on the four CSVs in [`data_export/`](../data_export/).
 
-Build it from the CSVs in [`data_export/`](../data_export/):
+| Sheet | What it shows |
+|---|---|
+| `customers_crm`, `orders_fact`, `products_dim`, `monthly_revenue` | The CSVs, loaded with Power Query |
+| `Pivot_Dashboard` | Revenue and profit by category, with a month slicer |
+| `CRM_Lookup` | Order lines with each customer's segment and product category, matched with `XLOOKUP` |
+| `QA_Summary` | Formula checks: missing customer IDs, negative revenue rows, order line count and wish-list lead count |
 
-1. `Data` tab > `Get Data` > `From File` > `From Folder`, point at `data_export/`
-   (or import each CSV individually with `From Text/CSV`).
-2. Load `customers_crm.csv`, `orders_fact.csv`, `products_dim.csv`, and
-   `monthly_revenue.csv` as separate queries, then load them to the Data Model.
-3. In the Data Model, relate:
-   - `orders_fact[customer_id]` -> `customers_crm[customer_id]`
-   - `orders_fact[product_id]` -> `products_dim[product_id]`
-4. Build PivotTables/PivotCharts off the model for revenue by category,
-   CRM segment counts, and top products.
+`QA_Summary` is separate from the 33 checks in [`scripts/qa_validation.py`](../scripts/qa_validation.py).
 
-See the main [README](../README.md#opening-the-excel-workbook--power-bi-dashboard)
-for the full walkthrough.
+## Refreshing the data
+
+The Power Query sources use an absolute file path on the author's computer. The saved data opens without it, but before refreshing on another computer or folder, point each of the four queries at your copy of `data_export/` (`Data` > `Get Data` > `Data Source Settings`).

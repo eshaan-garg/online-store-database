@@ -472,11 +472,13 @@ ORDER BY StockQty;
 
 -- Use case 11: Marketing finds customers who have a wish list but never ordered
 -- (good people to send a coupon to)
+-- A cancelled order (StatusID 5) doesn't count as ordering, the same rule
+-- vw_CustomerCRMSegments uses, so customer 6 (Ethan) is still a lead
 SELECT c.CustomerID, c.FirstName, c.LastName, c.Email,
        COUNT(w.ProductID) AS WishListSize
 FROM Customer AS c
 JOIN WishListItem AS w ON w.CustomerID = c.CustomerID
-WHERE c.CustomerID NOT IN (SELECT CustomerID FROM Orders)
+WHERE c.CustomerID NOT IN (SELECT CustomerID FROM Orders WHERE StatusID <> 5)
 GROUP BY c.CustomerID, c.FirstName, c.LastName, c.Email;
 GO
 

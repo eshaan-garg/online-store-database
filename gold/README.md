@@ -27,6 +27,5 @@ The views and `usp_ExecutiveKPIs_ByDateRange` are in [`../sql/analytics_views.sq
 
 - The CSVs are built by Python from its own copy of the sample data, not exported from the views.
 - `vw_CustomerCRMSegments` uses today's date for `At-Risk`. The CSV export uses a fixed date, 2026-12-18.
-- Use case 11 in `schema_and_data.sql` treats a cancelled order as an order. The Gold view and CSV do not, so they can list more wish-list leads.
 
 Previous layer: [`../silver/`](../silver/README.md)
