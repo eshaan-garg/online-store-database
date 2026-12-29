@@ -1,8 +1,45 @@
 # Online Store: Data Analytics, CRM & BI Portfolio
 
-A SQL Server database for a small online store, extended into a full analytics, CRM, and BI portfolio project. Originally built for INFO 330 at the University of Washington; extended here with a BI-ready analytics layer, CSV exports, automated data quality validation, an Excel CRM workbook, and a Power BI dashboard.
+A SQL Server database for a small online store, extended into an analytics, CRM and BI portfolio project, plus a Databricks pipeline on a public retail dataset.
 
-**Team:** Itgel Enkhbayar and Eshaan Garg (Group 2 CB)
+## Who Built What
+
+**Original class project (two people).** Itgel Enkhbayar and Eshaan Garg (Group 2 CB), INFO 330 at the University of Washington: the SQL Server database, its test data and queries, the ER diagram and the written report.
+
+**Solo extension (Eshaan Garg).** Added afterwards: the analytics views, CSV exports, data quality checks, Excel workbook, Power BI dashboard, and the Databricks pipeline and web dashboard below.
+
+## Databricks Pipeline and Web Dashboard (solo extension)
+
+This part uses a different dataset from the store database: UCI *Online Retail II*, a real UK online retailer.
+
+**What runs as a real pipeline:** bronze (raw load), silver (cleaning and splitting), gold (revenue, customers and cohorts) and the churn model, as PySpark notebooks writing Delta tables on Databricks serverless. The store database's `bronze/`, `silver/` and `gold/` folders further down are still a documentation convention, not a pipeline.
+
+![Databricks job with bronze, silver, gold and churn tasks succeeded](docs/databricks_job.png)
+
+- [How to run the pipeline](databricks/README.md)
+- Dashboard: [`docs/index.html`](docs/index.html). It reads the exports in `docs/data/`, so serve it over HTTP: `python -m http.server 8000 --directory docs`, then open <http://localhost:8000>.
+
+### Model result
+
+Logistic regression against ranking by days since last purchase, tested on the 2011-09-10 cutoff (from [`docs/data/metrics.json`](docs/data/metrics.json)):
+
+| Measure | Logistic regression | Recency only |
+|---|---|---|
+| AUC | 0.768 | 0.708 |
+| Average precision | 0.729 | 0.661 |
+| Churn rate in the top 20% by score | 76.9% | 71.4% |
+
+The churn rate across all tested customers is 49.3%.
+
+### Model limits
+
+- **One test period.** A single cutoff, so there is no estimate of how much these results vary. Its 90 day window runs into the holiday season.
+- **Scores may not be accurate probabilities.** Calibration was not checked, and the churn rate was 65.5% in training but 49.3% in the test.
+- **The exported list is a backtest of the model, not a finished outreach list.** Each of the 20 customers bought only once in the year before the cutoff and had been quiet for over 9 months.
+- **No tuning.** Six features, one model type, default settings.
+- **Cancellations are not matched to orders.** A cancelled order still counts as a purchase for churn and recency.
+- **Customers without an ID are left out** of the model and cohorts.
+- **It does not describe the class project's store.** The model was trained on another retailer's data.
 
 ## Power BI Dashboard Preview
 
@@ -53,7 +90,7 @@ Python:  copied source data ->  pandas joins and metrics  ->  CSV exports  ->  Q
 
 The 33 Python QA checks run on the Gold CSVs, not on the Silver tables, which rely on database constraints.
 
-In enterprise analytics engineering, Bronze is the landing zone for source data, Silver is the conformed model (often a `staging` layer in dbt) and Gold is the set of data marts that BI tools read. Here the layers are a documentation convention: there is no ingestion job or orchestration, and the Python path does not pass through the database.
+In enterprise analytics engineering, Bronze is the landing zone for source data, Silver is the conformed model (often a `staging` layer in dbt) and Gold is the set of data marts that BI tools read. Here the layers are a documentation convention: for the store database there is no ingestion job or orchestration, and the Python path does not pass through the database.
 
 ## Repository Layout
 
@@ -71,6 +108,10 @@ In enterprise analytics engineering, Bronze is the landing zone for source data,
 | `docs/powerbi_dashboard.png` | Screenshot preview of the Power BI dashboard |
 | `docs/INFO_330_Project_1_report.pdf` | The original written project report |
 | `docs/er-diagram.png` | The ER diagram |
+| `scripts/convert_retail.py` | Converts the Online Retail II workbook to CSV |
+| `databricks/` | Bronze, silver, gold and churn notebooks |
+| `docs/index.html`, `style.css`, `app.js` | Web dashboard |
+| `docs/data/` | Exports from the Databricks pipeline |
 
 ## Key Business Insights
 
@@ -102,4 +143,4 @@ python qa_validation.py              # writes data_quality_report.md to the proj
 
 ## Tech
 
-SQL Server, T-SQL, Python (pandas), Microsoft Excel (PivotTables, XLOOKUP, Slicers), Power BI, VS Code
+SQL Server, T-SQL, Python (pandas, scikit-learn), Databricks, PySpark, Delta Lake, HTML, CSS, JavaScript, Microsoft Excel (PivotTables, XLOOKUP, Slicers), Power BI, VS Code

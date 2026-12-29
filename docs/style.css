@@ -1,0 +1,117 @@
+:root {
+  color-scheme: light dark;
+  --surface: #ffffff;
+  --text: #191919;
+  --muted: #666666;
+  --line: #e2e2e2;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --focus: #6a4ce2;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #191919;
+    --text: #efefef;
+    --muted: #a8a8a8;
+    --line: #383838;
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --focus: #9887ef;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 68rem;
+  padding: 1rem;
+  background: var(--surface);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+h1 { font-size: 1.6rem; line-height: 1.25; }
+h2 { font-size: 1.25rem; margin: 0 0 0.25rem; }
+h3 { font-size: 1rem; margin: 0 0 0.5rem; }
+a { color: var(--series-1); }
+section { margin: 2.5rem 0; min-width: 0; }
+footer, .note { color: var(--muted); font-size: 0.9rem; }
+nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+nav a { padding: 0.5rem 0; }
+
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.skip { position: absolute; left: -999rem; }
+.skip:focus { position: static; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.detail { min-height: 3rem; margin: 0.5rem 0; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+
+/* Revenue chart */
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text { fill: var(--muted); font-size: 12px; }
+.chart .grid { stroke: var(--line); }
+.chart .bar { fill: var(--series-1); }
+.chart .stripe { stroke: var(--series-1); stroke-width: 3; }
+.chart .partial { stroke: var(--series-1); }
+.chart .hit { fill: transparent; }
+.chart g[role="img"]:hover .bar { opacity: 0.75; }
+.chart g[role="img"]:focus { outline: none; }
+.chart g[role="img"]:focus-visible .hit { stroke: var(--focus); stroke-width: 2; }
+
+/* Tables */
+.scroll { overflow: auto; max-width: 100%; }
+table { border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+
+th button {
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+th[aria-sort="ascending"] button::after { content: " \25B2"; }
+th[aria-sort="descending"] button::after { content: " \25BC"; }
+
+/* Cohort heatmap */
+.heat-wrap { max-height: 32rem; }
+.heat { border-collapse: separate; border-spacing: 2px; }
+.heat th, .heat td { border: 0; padding: 0.25rem 0.35rem; font-size: 0.75rem; }
+.heat thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+.heat tbody th { position: sticky; left: 0; background: var(--surface); text-align: left; }
+.heat thead th:first-child { left: 0; z-index: 2; }
+.heat td[data-level] { min-width: 2.6rem; text-align: center; }
+/* One blue ramp, light to dark. */
+.heat td[data-level="0"] { background: #eef5fd; color: #191919; }
+.heat td[data-level="1"] { background: #cce3fd; color: #191919; }
+.heat td[data-level="2"] { background: #9dc8f7; color: #191919; }
+.heat td[data-level="3"] { background: #6aabf1; color: #191919; }
+.heat td[data-level="4"] { background: #1b64be; color: #ffffff; }
+.heat td[data-level="5"] { background: #0e3d7e; color: #ffffff; }
+
+/* Model comparison */
+.panels { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.panel ul { list-style: none; margin: 0; padding: 0; }
+.panel li { margin: 0.75rem 0; font-size: 0.9rem; }
+.panel .row { display: flex; justify-content: space-between; gap: 0.5rem; }
+.panel .track { height: 0.75rem; margin-top: 0.25rem; }
+.panel .fill { height: 100%; border-radius: 0 4px 4px 0; }
+.fill.model { background: var(--series-1); }
+.fill.baseline { background: var(--series-2); }
+.fill.everyone { background: var(--muted); }

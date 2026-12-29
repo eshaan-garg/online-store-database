@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online retail: revenue, retention and churn</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <h1>Online retail: revenue, retention and churn</h1>
+    <p>A Databricks medallion pipeline on the UCI <em>Online Retail II</em> dataset. This is a different retailer from the small SQL Server store elsewhere in the repository.</p>
+    <nav aria-label="Sections">
+      <a href="#revenue">Revenue</a>
+      <a href="#retention">Retention</a>
+      <a href="#model">Model</a>
+      <a href="#at-risk">At risk</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <p id="error" role="alert" hidden></p>
+
+    <section id="revenue" aria-labelledby="revenue-h">
+      <h2 id="revenue-h">Monthly net revenue</h2>
+      <p class="note">Net = gross sales minus cancellations, counted in the month they were cancelled. The striped bar is a partial month. Focus the chart and use the arrow keys to read each month.</p>
+      <div id="revenue-chart" class="chart"></div>
+      <p id="revenue-detail" class="detail" aria-live="polite"></p>
+      <details>
+        <summary>Show as a table</summary>
+        <div class="scroll" tabindex="0" role="region" aria-label="Monthly revenue table">
+          <table id="revenue-table"></table>
+        </div>
+      </details>
+    </section>
+
+    <section id="retention" aria-labelledby="retention-h">
+      <h2 id="retention-h">Cohort retention</h2>
+      <p class="note">Share of each cohort that bought again, by months since its first purchase in the data. The first cohort also includes customers who were buying before the data begins. An asterisk marks a partial month. Focus a cell and use the arrow keys.</p>
+      <p id="retention-detail" class="detail" aria-live="polite"></p>
+      <div class="scroll heat-wrap" role="region" aria-label="Cohort retention table">
+        <table id="retention-table" class="heat"></table>
+      </div>
+    </section>
+
+    <section id="model" aria-labelledby="model-h">
+      <h2 id="model-h">Churn model compared with recency alone</h2>
+      <p class="note" id="model-note"></p>
+      <div id="model-panels" class="panels"></div>
+    </section>
+
+    <section id="at-risk" aria-labelledby="at-risk-h">
+      <h2 id="at-risk-h">At risk customers</h2>
+      <p class="note" id="at-risk-note"></p>
+      <p class="note">Select a column heading to sort.</p>
+      <p>This list is a backtest of the model, not a finished outreach list: each of these customers bought only once in the year before the cutoff and had been quiet for over 9 months.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="At risk customers table">
+        <table id="at-risk-table"></table>
+      </div>
+      <p id="sort-status" class="visually-hidden" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data: Chen, Daqing. <em>Online Retail II</em>. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5CG6D">doi.org/10.24432/C5CG6D</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Amounts are in pounds sterling.</p>
+  </footer>
+
+  <noscript><p>This page needs JavaScript to load the data.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>

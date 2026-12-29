@@ -1,0 +1,36 @@
+{
+  "train_cutoffs": [
+    "2010-12-10",
+    "2011-03-10",
+    "2011-06-10"
+  ],
+  "test_cutoff": "2011-09-10",
+  "feature_days": 365,
+  "churn_days": 90,
+  "features": [
+    "recency_days",
+    "frequency",
+    "net_spend",
+    "items",
+    "distinct_products",
+    "tenure_days"
+  ],
+  "train_rows": 12876,
+  "train_churn_rate": 0.6551724137931034,
+  "test_rows": 4313,
+  "at_risk_share": 0.2,
+  "at_risk_count": 863,
+  "churn_rate_all_customers": 0.4929283561326223,
+  "churn_rate_at_risk_model": 0.7694090382387022,
+  "churn_rate_at_risk_recency_baseline": 0.7143041071198661,
+  "logistic_regression": {
+    "auc": 0.7683104344022081,
+    "average_precision": 0.7290786075419122,
+    "churn_rate": 0.4929283561326223
+  },
+  "recency_baseline": {
+    "auc": 0.7080371226364978,
+    "average_precision": 0.6612187383858605,
+    "churn_rate": 0.4929283561326223
+  }
+}
